@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "riskgraph"
+version = "2.0.0"
+description = "Graph-Based Capital Flow Simulation for Portfolio Risk"
+authors = [
+    {name = "RiskGraph Research Team", email = "info@riskgraph.example.com"}
+]
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "streamlit==1.32.0",
+    "flask==3.0.0",
+    "gunicorn==21.2.0",
+    "waitress==2.1.2",
+    "yfinance==0.2.37",
+    "pandas==2.2.1",
+    "numpy==1.26.4",
+    "scipy==1.13.0",
+    "plotly==5.20.0",
+    "networkx==3.3",
+    "scikit-learn==1.4.2",
+    "requests==2.31.0",
+    "pytz==2024.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/Praveen7Patil/RiskGraph2.0"
+Repository = "https://github.com/Praveen7Patil/RiskGraph2.0.git"
+Documentation = "https://github.com/Praveen7Patil/RiskGraph2.0#readme"
+
+[project.scripts]
+riskgraph-app = "app:app.run"
+riskgraph-main = "main:run_streamlit"
+riskgraph-wsgi = "wsgi:application"
+riskgraph-dashboard = "dashboard:main"
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.pylint.format]
+max-line-length = 100
+
+[tool.setuptools]
+packages = [""]
+
+[tool.setuptools.dynamic]
+version = {attr = "app.__version__"}
