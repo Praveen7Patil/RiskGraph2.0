@@ -9,3 +9,17 @@ font = "sans serif"
 headless = true
 port = 8501
 enableCORS = false
+maxUploadSize = 200
+enableXsrfProtection = true
+allowRunOnSave = true
+
+[client]
+showErrorDetails = false
+toolbarMode = "minimal"
+
+[logger]
+level = "error"
+
+[browser]
+gatherUsageStats = false
+serverAddress = "localhost"
